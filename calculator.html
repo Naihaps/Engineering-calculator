@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="calculator-container">
+
+        <div class="calculator-box">
+
+            <h1>Engineering Calculator</h1>
+
+            <p class="description">
+                Calculate important electrical engineering values.
+            </p>
+
+            <section class="calculator-section">
+
+                <h2>⚡ Ohm's Law</h2>
+                <p class="formula">V = I × R</p>
+
+                <label>Voltage (V)</label>
+                <input type="number" id="voltage" placeholder="Enter voltage">
+
+                <label>Current (I)</label>
+                <input type="number" id="current" placeholder="Enter current">
+
+                <label>Resistance (R)</label>
+                <input type="number" id="resistance" placeholder="Enter resistance">
+
+                <button onclick="calculateOhm()">Calculate</button>
+
+                <h3 id="ohmResult"></h3>
+
+            </section>
+
+            <section class="calculator-section">
+
+                <h2>🔌 Power Calculator</h2>
+                <p class="formula">P = V × I</p>
+
+                <label>Voltage (V)</label>
+                <input type="number" id="powerVoltage" placeholder="Enter voltage">
+
+                <label>Current (I)</label>
+                <input type="number" id="powerCurrent" placeholder="Enter current">
+
+                <button onclick="calculatePower()">Calculate Power</button>
+
+                <h3 id="powerResult"></h3>
+
+            </section>
+
+            <section class="calculator-section">
+
+                <h2>🔧 Resistance Calculator</h2>
+                <p class="formula">R = V ÷ I</p>
+
+                <label>Voltage (V)</label>
+                <input type="number" id="resVoltage" placeholder="Enter voltage">
+
+                <label>Current (I)</label>
+                <input type="number" id="resCurrent" placeholder="Enter current">
+
+                <button onclick="calculateResistance()">Calculate Resistance</button>
+
+                <h3 id="resResult"></h3>
+
+            </section>
+
+            <section class="calculator-section">
+
+                <h2>🔋 Voltage Calculator</h2>
+                <p class="formula">V = I × R</p>
+
+                <label>Current (I)</label>
+                <input type="number" id="voltCurrent" placeholder="Enter current">
+
+                <label>Resistance (R)</label>
+                <input type="number" id="voltResistance" placeholder="Enter resistance">
+
+                <button onclick="calculateVoltage()">Calculate Voltage</button>
+
+                <h3 id="voltResult"></h3>
+
+            </section>
+
+            <section class="calculator-section">
+
+                <h2>⚙️ Current Calculator</h2>
+                <p class="formula">I = V ÷ R</p>
+
+                <label>Voltage (V)</label>
+                <input type="number" id="currVoltage" placeholder="Enter voltage">
+
+                <label>Resistance (R)</label>
+                <input type="number" id="currResistance" placeholder="Enter resistance">
+
+                <button onclick="calculateCurrent()">Calculate Current</button>
+
+                <h3 id="currResult"></h3>
+
+            </section>
+
+            <section class="calculator-section">
+
+                <h2>🌡️ Temperature Converter</h2>
+
+                <label>Temperature</label>
+                <input type="number" id="temperature" placeholder="Enter temperature">
+
+                <label>Convert From</label>
+
+                <select id="fromUnit">
+                    <option value="C">Celsius</option>
+                    <option value="F">Fahrenheit</option>
+                    <option value="K">Kelvin</option>
+                </select>
+
+                <label>Convert To</label>
+
+                <select id="toUnit">
+                    <option value="C">Celsius</option>
+                    <option value="F">Fahrenheit</option>
+                    <option value="K">Kelvin</option>
+                </select>
+
+                <button onclick="convertTemperature()">
+                    Convert Temperature
+                </button>
+
+                <h3 id="temperatureResult"></h3>
+
+            </section>
+
+            <a href="index.html" class="back-button">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
