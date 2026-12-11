@@ -27,7 +27,6 @@
             <section class="calculator-section">
 
                 <h2>Ohm's Law Calculator</h2>
-
                 <p class="formula">V = I × R</p>
 
                 <label for="voltage">Voltage (V)</label>
@@ -40,7 +39,6 @@
                 <input type="number" id="resistance" placeholder="Enter resistance">
 
                 <button onclick="calculateOhm()">Calculate</button>
-
                 <h3 id="ohmResult"></h3>
 
             </section>
@@ -50,7 +48,6 @@
             <section class="calculator-section">
 
                 <h2>Power Calculator</h2>
-
                 <p class="formula">P = V × I</p>
 
                 <label for="powerVoltage">Voltage (V)</label>
@@ -60,7 +57,6 @@
                 <input type="number" id="powerCurrent" placeholder="Enter current">
 
                 <button onclick="calculatePower()">Calculate</button>
-
                 <h3 id="powerResult"></h3>
 
             </section>
@@ -70,7 +66,6 @@
             <section class="calculator-section">
 
                 <h2>Resistance Calculator</h2>
-
                 <p class="formula">R = V / I</p>
 
                 <label for="resVoltage">Voltage (V)</label>
@@ -80,7 +75,6 @@
                 <input type="number" id="resCurrent" placeholder="Enter current">
 
                 <button onclick="calculateResistance()">Calculate</button>
-
                 <h3 id="resResult"></h3>
 
             </section>
@@ -90,7 +84,6 @@
             <section class="calculator-section">
 
                 <h2>Voltage Calculator</h2>
-
                 <p class="formula">V = I × R</p>
 
                 <label for="voltCurrent">Current (A)</label>
@@ -100,7 +93,6 @@
                 <input type="number" id="voltResistance" placeholder="Enter resistance">
 
                 <button onclick="calculateVoltage()">Calculate</button>
-
                 <h3 id="voltResult"></h3>
 
             </section>
@@ -110,7 +102,6 @@
             <section class="calculator-section">
 
                 <h2>Current Calculator</h2>
-
                 <p class="formula">I = V / R</p>
 
                 <label for="currVoltage">Voltage (V)</label>
@@ -120,7 +111,6 @@
                 <input type="number" id="currResistance" placeholder="Enter resistance">
 
                 <button onclick="calculateCurrent()">Calculate</button>
-
                 <h3 id="currResult"></h3>
 
             </section>
@@ -149,7 +139,6 @@
                 </select>
 
                 <button onclick="convertTemperature()">Convert</button>
-
                 <h3 id="temperatureResult"></h3>
 
             </section>
@@ -178,7 +167,6 @@
                 </select>
 
                 <button onclick="calculateCombination()">Calculate</button>
-
                 <h3 id="combinationResult"></h3>
 
             </section>
@@ -209,8 +197,40 @@
                 <input type="number" id="powerFactor" min="0" max="1" step="0.01" placeholder="Example: 0.8">
 
                 <button onclick="calculateACPower()">Calculate AC Power</button>
-
                 <h3 id="acPowerResult"></h3>
+
+            </section>
+
+            <!-- 3-PHASE POWER -->
+
+            <section class="calculator-section">
+
+                <h2>3-Phase Power Calculator</h2>
+
+                <p class="formula">
+                    Apparent Power: S = √3 × VL × IL<br>
+                    Real Power: P = √3 × VL × IL × PF<br>
+                    Reactive Power: Q = √(S² - P²)
+                </p>
+
+                <p class="description">
+                    Balanced three-phase system using line voltage and line current.
+                </p>
+
+                <label for="threeVoltage">Line Voltage (V)</label>
+                <input type="number" id="threeVoltage" placeholder="Enter line voltage">
+
+                <label for="threeCurrent">Line Current (A)</label>
+                <input type="number" id="threeCurrent" placeholder="Enter line current">
+
+                <label for="threePF">Power Factor (0 to 1)</label>
+                <input type="number" id="threePF" min="0" max="1" step="0.01" placeholder="Example: 0.8">
+
+                <button onclick="calculateThreePhasePower()">
+                    Calculate 3-Phase Power
+                </button>
+
+                <h3 id="threePhaseResult"></h3>
 
             </section>
 

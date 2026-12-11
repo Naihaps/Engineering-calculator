@@ -148,7 +148,6 @@ function calculateOhm() {
     const resistance = getNumber("resistance");
 
     const values = [voltage, current, resistance];
-
     const entered = values.filter(value => value !== null);
 
     if (entered.length !== 2) {
@@ -441,12 +440,10 @@ function calculateACPower() {
     }
 
     const apparentPower = voltage * current;
-
     const realPower = apparentPower * pf;
 
     const reactivePower = Math.sqrt(
-        (apparentPower * apparentPower) -
-        (realPower * realPower)
+        apparentPower ** 2 - realPower ** 2
     );
 
     const message =
@@ -455,8 +452,62 @@ function calculateACPower() {
         `Reactive Power = ${reactivePower.toFixed(2)} VAR`;
 
     showResult("acPowerResult", message);
-
     saveHistory("AC Power Calculator", message);
+
+}
+
+
+/* 9. THREE-PHASE POWER CALCULATOR */
+
+function calculateThreePhasePower() {
+
+    const voltage = getNumber("threeVoltage");
+    const current = getNumber("threeCurrent");
+    const pf = getNumber("threePF");
+
+    if (voltage === null || current === null || pf === null) {
+        showResult(
+            "threePhaseResult",
+            "Please enter voltage, current and power factor.",
+            true
+        );
+        return;
+    }
+
+    if (voltage < 0 || current < 0) {
+        showResult(
+            "threePhaseResult",
+            "Voltage and current cannot be negative.",
+            true
+        );
+        return;
+    }
+
+    if (pf < 0 || pf > 1) {
+        showResult(
+            "threePhaseResult",
+            "Power factor must be between 0 and 1.",
+            true
+        );
+        return;
+    }
+
+    const apparentPower = Math.sqrt(3) * voltage * current;
+
+    const realPower = apparentPower * pf;
+
+    const reactivePower = Math.sqrt(
+        apparentPower ** 2 - realPower ** 2
+    );
+
+    const message =
+        `Apparent Power = ${(apparentPower / 1000).toFixed(2)} kVA | ` +
+        `Real Power = ${(realPower / 1000).toFixed(2)} kW | ` +
+        `Reactive Power = ${(reactivePower / 1000).toFixed(2)} kVAR`;
+
+    showResult("threePhaseResult", message);
+
+    saveHistory("3-Phase Power Calculator", message);
 
 }
 
