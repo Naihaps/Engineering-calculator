@@ -1,174 +1,466 @@
-function calculateOhm() {
-    let voltage = document.getElementById("voltage").value;
-    let current = document.getElementById("current").value;
-    let resistance = document.getElementById("resistance").value;
 
-    if (voltage !== "" && current !== "") {
-        if (Number(current) === 0) {
-            document.getElementById("ohmResult").innerHTML =
-                "Current cannot be zero.";
-            return;
-        }
+/* CALCULATION HISTORY */
 
-        let r = Number(voltage) / Number(current);
+let calculationHistory = [];
 
-        document.getElementById("ohmResult").innerHTML =
-            "Resistance = " + r.toFixed(2) + " Ω";
+try {
+    const savedHistory = localStorage.getItem("calculationHistory");
+    calculationHistory = savedHistory ? JSON.parse(savedHistory) : [];
+
+    if (!Array.isArray(calculationHistory)) {
+        calculationHistory = [];
     }
-
-    else if (current !== "" && resistance !== "") {
-        let v = Number(current) * Number(resistance);
-
-        document.getElementById("ohmResult").innerHTML =
-            "Voltage = " + v.toFixed(2) + " V";
-    }
-
-    else if (voltage !== "" && resistance !== "") {
-        if (Number(resistance) === 0) {
-            document.getElementById("ohmResult").innerHTML =
-                "Resistance cannot be zero.";
-            return;
-        }
-
-        let i = Number(voltage) / Number(resistance);
-
-        document.getElementById("ohmResult").innerHTML =
-            "Current = " + i.toFixed(2) + " A";
-    }
-
-    else {
-        document.getElementById("ohmResult").innerHTML =
-            "Please enter any two values.";
-    }
+} catch (error) {
+    calculationHistory = [];
 }
 
 
-function calculatePower() {
-    let voltage = document.getElementById("powerVoltage").value;
-    let current = document.getElementById("powerCurrent").value;
+/* RESULT DISPLAY */
 
-    if (voltage !== "" && current !== "") {
-        let power = Number(voltage) * Number(current);
+function showResult(elementId, message, isError = false) {
+    const result = document.getElementById(elementId);
 
-        document.getElementById("powerResult").innerHTML =
-            "Power = " + power.toFixed(2) + " W";
-    }
-
-    else {
-        document.getElementById("powerResult").innerHTML =
-            "Please enter voltage and current.";
-    }
+    result.textContent = message;
+    result.classList.toggle("result-error", isError);
 }
 
 
-function calculateResistance() {
-    let voltage = document.getElementById("resVoltage").value;
-    let current = document.getElementById("resCurrent").value;
+/* INPUT VALIDATION */
 
-    if (voltage !== "" && current !== "") {
-        if (Number(current) === 0) {
-            document.getElementById("resResult").innerHTML =
-                "Current cannot be zero.";
-            return;
-        }
+function getNumber(id) {
+    const value = document.getElementById(id).value.trim();
 
-        let resistance = Number(voltage) / Number(current);
-
-        document.getElementById("resResult").innerHTML =
-            "Resistance = " + resistance.toFixed(2) + " Ω";
+    if (value === "") {
+        return null;
     }
 
-    else {
-        document.getElementById("resResult").innerHTML =
-            "Please enter voltage and current.";
+    const number = Number(value);
+
+    if (!Number.isFinite(number)) {
+        return null;
     }
+
+    return number;
 }
 
 
-function calculateVoltage() {
-    let current = document.getElementById("voltCurrent").value;
-    let resistance = document.getElementById("voltResistance").value;
+/* SAVE HISTORY */
 
-    if (current !== "" && resistance !== "") {
-        let voltage = Number(current) * Number(resistance);
+function saveHistory(name, result) {
 
-        document.getElementById("voltResult").innerHTML =
-            "Voltage = " + voltage.toFixed(2) + " V";
+    const item = {
+        name: name,
+        result: result,
+        time: new Date().toLocaleString()
+    };
+
+    calculationHistory.unshift(item);
+
+    calculationHistory = calculationHistory.slice(0, 50);
+
+    try {
+        localStorage.setItem(
+            "calculationHistory",
+            JSON.stringify(calculationHistory)
+        );
+    } catch (error) {
+        console.error("Unable to save history:", error);
     }
 
-    else {
-        document.getElementById("voltResult").innerHTML =
-            "Please enter current and resistance.";
-    }
+    displayHistory();
 }
 
 
-function calculateCurrent() {
-    let voltage = document.getElementById("currVoltage").value;
-    let resistance = document.getElementById("currResistance").value;
+/* DISPLAY HISTORY */
 
-    if (voltage !== "" && resistance !== "") {
-        if (Number(resistance) === 0) {
-            document.getElementById("currResult").innerHTML =
-                "Resistance cannot be zero.";
-            return;
-        }
+function displayHistory() {
 
-        let current = Number(voltage) / Number(resistance);
+    const historyList = document.getElementById("historyList");
 
-        document.getElementById("currResult").innerHTML =
-            "Current = " + current.toFixed(2) + " A";
-    }
+    if (!historyList) return;
 
-    else {
-        document.getElementById("currResult").innerHTML =
-            "Please enter voltage and resistance.";
-    }
-}
+    historyList.replaceChildren();
 
+    if (calculationHistory.length === 0) {
 
-function convertTemperature() {
-    let temperature = document.getElementById("temperature").value;
-    let from = document.getElementById("fromUnit").value;
-    let to = document.getElementById("toUnit").value;
+        const message = document.createElement("p");
+        message.textContent = "No calculations yet.";
 
-    if (temperature === "") {
-        document.getElementById("temperatureResult").innerHTML =
-            "Please enter a temperature.";
+        historyList.appendChild(message);
         return;
     }
 
-    let value = Number(temperature);
-    let result;
+    calculationHistory.forEach(function (item) {
 
-    if (from === "C" && to === "F") {
-        result = (value * 9 / 5) + 32;
-    }
+        const div = document.createElement("div");
+        div.className = "history-item";
 
-    else if (from === "C" && to === "K") {
-        result = value + 273.15;
-    }
+        const title = document.createElement("strong");
+        title.textContent = item.name;
 
-    else if (from === "F" && to === "C") {
-        result = (value - 32) * 5 / 9;
-    }
+        const result = document.createElement("p");
+        result.textContent = item.result;
 
-    else if (from === "F" && to === "K") {
-        result = (value - 32) * 5 / 9 + 273.15;
-    }
+        const time = document.createElement("span");
+        time.className = "history-time";
+        time.textContent = item.time;
 
-    else if (from === "K" && to === "C") {
-        result = value - 273.15;
-    }
+        div.appendChild(title);
+        div.appendChild(result);
+        div.appendChild(time);
 
-    else if (from === "K" && to === "F") {
-        result = (value - 273.15) * 9 / 5 + 32;
-    }
+        historyList.appendChild(div);
 
-    else {
-        result = value;
-    }
-
-    document.getElementById("temperatureResult").innerHTML =
-        "Result = " + result.toFixed(2);
+    });
 }
+
+
+/* CLEAR HISTORY */
+
+function clearHistory() {
+
+    if (calculationHistory.length === 0) {
+        alert("No history to clear.");
+        return;
+    }
+
+    const confirmClear = confirm(
+        "Are you sure you want to clear all calculation history?"
+    );
+
+    if (!confirmClear) return;
+
+    calculationHistory = [];
+
+    localStorage.removeItem("calculationHistory");
+
+    displayHistory();
+
+}
+
+
+/* 1. OHM'S LAW */
+
+function calculateOhm() {
+
+    const voltage = getNumber("voltage");
+    const current = getNumber("current");
+    const resistance = getNumber("resistance");
+
+    const values = [voltage, current, resistance];
+
+    const entered = values.filter(value => value !== null);
+
+    if (entered.length !== 2) {
+        showResult(
+            "ohmResult",
+            "Enter exactly two values to calculate the third.",
+            true
+        );
+        return;
+    }
+
+    let message = "";
+
+    if (voltage !== null && current !== null) {
+
+        if (current === 0) {
+            showResult("ohmResult", "Current cannot be zero.", true);
+            return;
+        }
+
+        const result = voltage / current;
+        message = `Resistance = ${result.toFixed(2)} Ω`;
+
+    } else if (voltage !== null && resistance !== null) {
+
+        if (resistance === 0) {
+            showResult("ohmResult", "Resistance cannot be zero.", true);
+            return;
+        }
+
+        const result = voltage / resistance;
+        message = `Current = ${result.toFixed(2)} A`;
+
+    } else {
+
+        const result = current * resistance;
+        message = `Voltage = ${result.toFixed(2)} V`;
+
+    }
+
+    showResult("ohmResult", message);
+    saveHistory("Ohm's Law", message);
+
+}
+
+
+/* 2. POWER */
+
+function calculatePower() {
+
+    const voltage = getNumber("powerVoltage");
+    const current = getNumber("powerCurrent");
+
+    if (voltage === null || current === null) {
+        showResult("powerResult", "Please enter both values.", true);
+        return;
+    }
+
+    const power = voltage * current;
+    const message = `Power = ${power.toFixed(2)} W`;
+
+    showResult("powerResult", message);
+    saveHistory("Power Calculator", message);
+
+}
+
+
+/* 3. RESISTANCE */
+
+function calculateResistance() {
+
+    const voltage = getNumber("resVoltage");
+    const current = getNumber("resCurrent");
+
+    if (voltage === null || current === null) {
+        showResult("resResult", "Please enter both values.", true);
+        return;
+    }
+
+    if (current === 0) {
+        showResult("resResult", "Current cannot be zero.", true);
+        return;
+    }
+
+    const resistance = voltage / current;
+    const message = `Resistance = ${resistance.toFixed(2)} Ω`;
+
+    showResult("resResult", message);
+    saveHistory("Resistance Calculator", message);
+
+}
+
+
+/* 4. VOLTAGE */
+
+function calculateVoltage() {
+
+    const current = getNumber("voltCurrent");
+    const resistance = getNumber("voltResistance");
+
+    if (current === null || resistance === null) {
+        showResult("voltResult", "Please enter both values.", true);
+        return;
+    }
+
+    const voltage = current * resistance;
+    const message = `Voltage = ${voltage.toFixed(2)} V`;
+
+    showResult("voltResult", message);
+    saveHistory("Voltage Calculator", message);
+
+}
+
+
+/* 5. CURRENT */
+
+function calculateCurrent() {
+
+    const voltage = getNumber("currVoltage");
+    const resistance = getNumber("currResistance");
+
+    if (voltage === null || resistance === null) {
+        showResult("currResult", "Please enter both values.", true);
+        return;
+    }
+
+    if (resistance === 0) {
+        showResult("currResult", "Resistance cannot be zero.", true);
+        return;
+    }
+
+    const current = voltage / resistance;
+    const message = `Current = ${current.toFixed(2)} A`;
+
+    showResult("currResult", message);
+    saveHistory("Current Calculator", message);
+
+}
+
+
+/* 6. TEMPERATURE CONVERTER */
+
+function convertTemperature() {
+
+    const temperature = getNumber("temperature");
+
+    const fromUnit = document.getElementById("fromUnit").value;
+    const toUnit = document.getElementById("toUnit").value;
+
+    if (temperature === null) {
+        showResult(
+            "temperatureResult",
+            "Please enter a valid temperature.",
+            true
+        );
+        return;
+    }
+
+    let celsius;
+
+    if (fromUnit === "C") {
+        celsius = temperature;
+    } else if (fromUnit === "F") {
+        celsius = (temperature - 32) * 5 / 9;
+    } else {
+        celsius = temperature - 273.15;
+    }
+
+    if (celsius < -273.15) {
+        showResult(
+            "temperatureResult",
+            "Temperature cannot be below absolute zero.",
+            true
+        );
+        return;
+    }
+
+    let result;
+    let unit;
+
+    if (toUnit === "C") {
+        result = celsius;
+        unit = "°C";
+    } else if (toUnit === "F") {
+        result = (celsius * 9 / 5) + 32;
+        unit = "°F";
+    } else {
+        result = celsius + 273.15;
+        unit = "K";
+    }
+
+    const message = `Converted Temperature = ${result.toFixed(2)} ${unit}`;
+
+    showResult("temperatureResult", message);
+    saveHistory("Temperature Converter", message);
+
+}
+
+
+/* 7. SERIES AND PARALLEL RESISTANCE */
+
+function calculateCombination() {
+
+    const r1 = getNumber("resistor1");
+    const r2 = getNumber("resistor2");
+
+    const type = document.getElementById("connectionType").value;
+
+    if (r1 === null || r2 === null) {
+        showResult(
+            "combinationResult",
+            "Please enter both resistance values.",
+            true
+        );
+        return;
+    }
+
+    if (r1 < 0 || r2 < 0) {
+        showResult(
+            "combinationResult",
+            "Resistance cannot be negative.",
+            true
+        );
+        return;
+    }
+
+    let result;
+    let message;
+
+    if (type === "series") {
+
+        result = r1 + r2;
+        message = `Series Resistance = ${result.toFixed(2)} Ω`;
+
+    } else {
+
+        if (r1 === 0 || r2 === 0) {
+            showResult(
+                "combinationResult",
+                "Parallel resistance values must be greater than zero.",
+                true
+            );
+            return;
+        }
+
+        result = (r1 * r2) / (r1 + r2);
+        message = `Parallel Resistance = ${result.toFixed(2)} Ω`;
+
+    }
+
+    showResult("combinationResult", message);
+    saveHistory("Series & Parallel Resistance", message);
+
+}
+
+
+/* 8. AC POWER CALCULATOR */
+
+function calculateACPower() {
+
+    const voltage = getNumber("acVoltage");
+    const current = getNumber("acCurrent");
+    const pf = getNumber("powerFactor");
+
+    if (voltage === null || current === null || pf === null) {
+        showResult(
+            "acPowerResult",
+            "Please enter voltage, current and power factor.",
+            true
+        );
+        return;
+    }
+
+    if (voltage < 0 || current < 0) {
+        showResult(
+            "acPowerResult",
+            "Voltage and current cannot be negative.",
+            true
+        );
+        return;
+    }
+
+    if (pf < 0 || pf > 1) {
+        showResult(
+            "acPowerResult",
+            "Power factor must be between 0 and 1.",
+            true
+        );
+        return;
+    }
+
+    const apparentPower = voltage * current;
+
+    const realPower = apparentPower * pf;
+
+    const reactivePower = Math.sqrt(
+        (apparentPower * apparentPower) -
+        (realPower * realPower)
+    );
+
+    const message =
+        `Apparent Power = ${apparentPower.toFixed(2)} VA | ` +
+        `Real Power = ${realPower.toFixed(2)} W | ` +
+        `Reactive Power = ${reactivePower.toFixed(2)} VAR`;
+
+    showResult("acPowerResult", message);
+
+    saveHistory("AC Power Calculator", message);
+
+}
+
+
+/* LOAD HISTORY WHEN PAGE OPENS */
+
+document.addEventListener("DOMContentLoaded", displayHistory);

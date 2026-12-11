@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Electrical and engineering calculation tools.">
     <title>Engineering Calculator</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -17,21 +19,24 @@
             <h1>Engineering Calculator</h1>
 
             <p class="description">
-                Calculate important electrical engineering values.
+                Perform electrical and engineering calculations easily.
             </p>
+
+            <!-- OHM'S LAW -->
 
             <section class="calculator-section">
 
-                <h2>⚡ Ohm's Law</h2>
+                <h2>Ohm's Law Calculator</h2>
+
                 <p class="formula">V = I × R</p>
 
-                <label>Voltage (V)</label>
+                <label for="voltage">Voltage (V)</label>
                 <input type="number" id="voltage" placeholder="Enter voltage">
 
-                <label>Current (I)</label>
+                <label for="current">Current (A)</label>
                 <input type="number" id="current" placeholder="Enter current">
 
-                <label>Resistance (R)</label>
+                <label for="resistance">Resistance (Ω)</label>
                 <input type="number" id="resistance" placeholder="Enter resistance">
 
                 <button onclick="calculateOhm()">Calculate</button>
@@ -40,102 +45,190 @@
 
             </section>
 
+            <!-- POWER -->
+
             <section class="calculator-section">
 
-                <h2>🔌 Power Calculator</h2>
+                <h2>Power Calculator</h2>
+
                 <p class="formula">P = V × I</p>
 
-                <label>Voltage (V)</label>
+                <label for="powerVoltage">Voltage (V)</label>
                 <input type="number" id="powerVoltage" placeholder="Enter voltage">
 
-                <label>Current (I)</label>
+                <label for="powerCurrent">Current (A)</label>
                 <input type="number" id="powerCurrent" placeholder="Enter current">
 
-                <button onclick="calculatePower()">Calculate Power</button>
+                <button onclick="calculatePower()">Calculate</button>
 
                 <h3 id="powerResult"></h3>
 
             </section>
 
+            <!-- RESISTANCE -->
+
             <section class="calculator-section">
 
-                <h2>🔧 Resistance Calculator</h2>
-                <p class="formula">R = V ÷ I</p>
+                <h2>Resistance Calculator</h2>
 
-                <label>Voltage (V)</label>
+                <p class="formula">R = V / I</p>
+
+                <label for="resVoltage">Voltage (V)</label>
                 <input type="number" id="resVoltage" placeholder="Enter voltage">
 
-                <label>Current (I)</label>
+                <label for="resCurrent">Current (A)</label>
                 <input type="number" id="resCurrent" placeholder="Enter current">
 
-                <button onclick="calculateResistance()">Calculate Resistance</button>
+                <button onclick="calculateResistance()">Calculate</button>
 
                 <h3 id="resResult"></h3>
 
             </section>
 
+            <!-- VOLTAGE -->
+
             <section class="calculator-section">
 
-                <h2>🔋 Voltage Calculator</h2>
+                <h2>Voltage Calculator</h2>
+
                 <p class="formula">V = I × R</p>
 
-                <label>Current (I)</label>
+                <label for="voltCurrent">Current (A)</label>
                 <input type="number" id="voltCurrent" placeholder="Enter current">
 
-                <label>Resistance (R)</label>
+                <label for="voltResistance">Resistance (Ω)</label>
                 <input type="number" id="voltResistance" placeholder="Enter resistance">
 
-                <button onclick="calculateVoltage()">Calculate Voltage</button>
+                <button onclick="calculateVoltage()">Calculate</button>
 
                 <h3 id="voltResult"></h3>
 
             </section>
 
+            <!-- CURRENT -->
+
             <section class="calculator-section">
 
-                <h2>⚙️ Current Calculator</h2>
-                <p class="formula">I = V ÷ R</p>
+                <h2>Current Calculator</h2>
 
-                <label>Voltage (V)</label>
+                <p class="formula">I = V / R</p>
+
+                <label for="currVoltage">Voltage (V)</label>
                 <input type="number" id="currVoltage" placeholder="Enter voltage">
 
-                <label>Resistance (R)</label>
+                <label for="currResistance">Resistance (Ω)</label>
                 <input type="number" id="currResistance" placeholder="Enter resistance">
 
-                <button onclick="calculateCurrent()">Calculate Current</button>
+                <button onclick="calculateCurrent()">Calculate</button>
 
                 <h3 id="currResult"></h3>
 
             </section>
 
+            <!-- TEMPERATURE -->
+
             <section class="calculator-section">
 
-                <h2>🌡️ Temperature Converter</h2>
+                <h2>Temperature Converter</h2>
 
-                <label>Temperature</label>
+                <label for="temperature">Temperature</label>
                 <input type="number" id="temperature" placeholder="Enter temperature">
 
-                <label>Convert From</label>
-
+                <label for="fromUnit">From</label>
                 <select id="fromUnit">
-                    <option value="C">Celsius</option>
-                    <option value="F">Fahrenheit</option>
-                    <option value="K">Kelvin</option>
+                    <option value="C">Celsius (°C)</option>
+                    <option value="F">Fahrenheit (°F)</option>
+                    <option value="K">Kelvin (K)</option>
                 </select>
 
-                <label>Convert To</label>
-
+                <label for="toUnit">To</label>
                 <select id="toUnit">
-                    <option value="C">Celsius</option>
-                    <option value="F">Fahrenheit</option>
-                    <option value="K">Kelvin</option>
+                    <option value="F">Fahrenheit (°F)</option>
+                    <option value="C">Celsius (°C)</option>
+                    <option value="K">Kelvin (K)</option>
                 </select>
 
-                <button onclick="convertTemperature()">
-                    Convert Temperature
-                </button>
+                <button onclick="convertTemperature()">Convert</button>
 
                 <h3 id="temperatureResult"></h3>
+
+            </section>
+
+            <!-- SERIES AND PARALLEL -->
+
+            <section class="calculator-section">
+
+                <h2>Series & Parallel Resistance</h2>
+
+                <p class="formula">
+                    Series: R = R1 + R2<br>
+                    Parallel: R = (R1 × R2) / (R1 + R2)
+                </p>
+
+                <label for="resistor1">Resistance 1 (Ω)</label>
+                <input type="number" id="resistor1" placeholder="Enter first resistance">
+
+                <label for="resistor2">Resistance 2 (Ω)</label>
+                <input type="number" id="resistor2" placeholder="Enter second resistance">
+
+                <label for="connectionType">Connection Type</label>
+                <select id="connectionType">
+                    <option value="series">Series</option>
+                    <option value="parallel">Parallel</option>
+                </select>
+
+                <button onclick="calculateCombination()">Calculate</button>
+
+                <h3 id="combinationResult"></h3>
+
+            </section>
+
+            <!-- AC POWER -->
+
+            <section class="calculator-section">
+
+                <h2>AC Power Calculator</h2>
+
+                <p class="formula">
+                    Apparent Power: S = V × I<br>
+                    Real Power: P = V × I × PF<br>
+                    Reactive Power: Q = √(S² - P²)
+                </p>
+
+                <p class="description">
+                    Single-phase AC calculation using RMS voltage and current.
+                </p>
+
+                <label for="acVoltage">Voltage (V RMS)</label>
+                <input type="number" id="acVoltage" placeholder="Enter AC voltage">
+
+                <label for="acCurrent">Current (A RMS)</label>
+                <input type="number" id="acCurrent" placeholder="Enter AC current">
+
+                <label for="powerFactor">Power Factor (0 to 1)</label>
+                <input type="number" id="powerFactor" min="0" max="1" step="0.01" placeholder="Example: 0.8">
+
+                <button onclick="calculateACPower()">Calculate AC Power</button>
+
+                <h3 id="acPowerResult"></h3>
+
+            </section>
+
+            <!-- HISTORY -->
+
+            <section class="calculator-section">
+
+                <h2>Calculation History</h2>
+
+                <p class="description">
+                    View your recent calculations.
+                </p>
+
+                <div id="historyList">
+                    <p>No calculations yet.</p>
+                </div>
+
+                <button onclick="clearHistory()">Clear History</button>
 
             </section>
 
