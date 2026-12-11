@@ -3,6 +3,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     font-family: 'Segoe UI', Arial, sans-serif;
@@ -107,7 +111,7 @@ body {
 
 .calculator-box {
     width: 100%;
-    max-width: 850px;
+    max-width: 900px;
     margin: auto;
     background: white;
     padding: 35px;
@@ -129,6 +133,29 @@ body {
     line-height: 1.6;
 }
 
+.calculator-tools {
+    margin-bottom: 25px;
+}
+
+.calculator-tools input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.calculator-tools input:focus {
+    outline: 2px solid #818cf8;
+    border-color: #4f46e5;
+}
+
+.section-heading {
+    color: #312e81;
+    margin: 30px 0 15px;
+    font-size: 22px;
+}
+
 .calculator-section {
     padding: 25px;
     margin-bottom: 25px;
@@ -136,6 +163,7 @@ body {
     border-radius: 14px;
     background: #f8fafc;
     transition: 0.3s;
+    scroll-margin-top: 20px;
 }
 
 .calculator-section:hover {
@@ -145,15 +173,18 @@ body {
 
 .calculator-section h2 {
     margin-top: 0;
-    font-size: 24px;
+    font-size: 23px;
     color: #312e81;
 }
 
 .formula {
     font-weight: bold;
     color: #4f46e5;
-    font-size: 18px;
-    line-height: 1.6;
+    font-size: 17px;
+    line-height: 1.7;
+    background: #eef2ff;
+    padding: 12px;
+    border-radius: 8px;
 }
 
 label {
@@ -246,6 +277,12 @@ select:focus {
 
 .back-button:hover {
     background: #c7d2fe;
+}
+
+.no-results {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
 }
 
 /* ANIMATION */
